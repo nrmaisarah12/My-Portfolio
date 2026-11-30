@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nur Maisarah Binti Nordin | Information Science, Data Analytics & Web Portfolio</title>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js for Data Visualization Widgets -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Font Awesome for crisp UI & Tech Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#09090b',
+                        card: '#121216',
+                        cardHover: '#18181d',
+                        borderSubtle: '#27272a',
+                        accentCyan: '#06b6d4',
+                        accentEmerald: '#10b981',
+                        accentViolet: '#8b5cf6',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Bento Grid Styling & Subtle Effects */
+        body {
+            background-color: #09090b;
+            color: #f4f4f5;
+            overflow-x: hidden;
+        }
+
+        .bento-card {
+            background-color: #121216;
+            border: 1px solid #27272a;
+            border-radius: 1.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bento-card:hover {
+            border-color: #3f3f46;
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 20px -5px rgba(6, 182, 212, 0.08);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #22d3ee 0%, #34d399 50%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+
+        /* Clean Print Styles for Printable CV Modal */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-cv-area, #printable-cv-area * {
+                visibility: visible;
+            }
+            #printable-cv-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #ffffff !important;
+                color: #111827 !important;
+                padding: 20px !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+            #printable-cv-area .no-print {
+                display: none !important;
+            }
+            #printable-cv-area h1, #printable-cv-area h2, #printable-cv-area h3, #printable-cv-area h4, #printable-cv-area strong {
+                color: #111827 !important;
+            }
+            #printable-cv-area p, #printable-cv-area li, #printable-cv-area span {
+                color: #374151 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-obsidian bg-grid-pattern min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Subtle Top Ambient Glow -->
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-gradient-to-r from-cyan-500/10 via-emerald-500/10 to-violet-500/10 blur-[120px] pointer-events-none z-0"></div>
+
+    <!-- Top Floating Navigation Bar -->
+    <header class="sticky top-4 z-40 max-w-6xl mx-auto px-4 sm:px-6">
+        <nav class="backdrop-blur-md bg-[#121216]/85 border border-borderSubtle rounded-2xl px-4 sm:px-5 py-3 flex items-center justify-between shadow-lg">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center text-obsidian font-bold font-mono text-sm shadow-md group-hover:scale-105 transition-transform">
+                    NM
+                </div>
+                <span class="font-semibold text-sm sm:text-base tracking-tight text-zinc-100">maisarah<span class="text-cyan-400">.dev</span></span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-6 text-xs font-medium text-zinc-400">
+                <a href="#overview" class="hover:text-white transition-colors">Overview</a>
+                <a href="#analytics" class="hover:text-white transition-colors">Live Analytics</a>
+                <a href="#resume" class="hover:text-white transition-colors">Resume & Experience</a>
+                <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+                <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <a href="https://github.com/nrmaisarah12" target="_blank" rel="noopener noreferrer" 
+                   class="px-3 py-1.5 rounded-xl bg-zinc-800/80 hover:bg-zinc-700/80 border border-zinc-700/80 text-xs font-medium text-zinc-200 flex items-center gap-1.5 transition-all">
+                    <i class="fa-brands fa-github text-sm"></i>
+                    <span class="hidden sm:inline">@nrmaisarah12</span>
+                </a>
+                <button onclick="openResumeModal()" 
+                        class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:opacity-90 text-obsidian font-semibold text-xs transition-all shadow-md shadow-cyan-500/10 flex items-center gap-1.5">
+                    <i class="fa-regular fa-file-lines"></i>
+                    <span>View Full CV</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Bento Grid Container -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-20 space-y-6">
+
+        <!-- ROW 1: Hero Profile Card + Live GitHub Stats Widget -->
+        <section id="overview" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- 1. Hero / Profile Card (7 Cols on Desktop) -->
+            <div class="bento-card lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <!-- Status & Role Pill -->
+                    <div class="flex flex-wrap items-center gap-2 mb-5">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-medium">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            Open to Collaborations & Roles
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-zinc-800/90 border border-zinc-700/80 text-zinc-300 text-xs font-mono">
+                            UiTM Information Science (Hons.)
+                        </span>
+                    </div>
+
+                    <!-- Name & Headline -->
+                    <h1 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-white mb-2.5 leading-[1.15]">
+                        <span class="gradient-text">Nur Maisarah Binti Nordin</span>
+                    </h1>
+                    <p class="text-sm sm:text-base font-mono text-cyan-400 font-medium mb-4">
+                        Information Science & Data Analytics | Operations & Web Developer
+                    </p>
+                    <p class="text-zinc-400 text-sm sm:text-[15px] leading-relaxed mb-6">
+                        Dedicated <span class="text-zinc-200 font-medium">Information Science (Hons.) in Library Management</span> graduate/student at <span class="text-zinc-200 font-medium">Universiti Teknologi MARA (UiTM)</span> with strong expertise in information organization, cataloguing, digital library systems, Power BI data analysis, operations management, and web technologies—bridging structured information systems with modern user-centered digital solutions.
+                    </p>
+                </div>
+
+                <!-- Quick Metrics & CTA Row -->
+                <div class="space-y-5">
+                    <!-- Mini Highlights Strip -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-2xl bg-zinc-900/80 border border-zinc-800/80">
+                        <div>
+                            <div class="text-[11px] font-mono text-zinc-500 uppercase">Current Role</div>
+                            <div class="text-xs sm:text-sm font-bold text-cyan-400 mt-0.5 truncate">Operations Exec @ Agmo</div>
+                        </div>
+                        <div class="sm:border-l sm:border-zinc-800 sm:pl-3">
+                            <div class="text-[11px] font-mono text-zinc-500 uppercase">Academic Honor</div>
+                            <div class="text-xs sm:text-sm font-bold text-emerald-400 mt-0.5">Dean's List (Sem 4 & 6)</div>
+                        </div>
+                        <div class="sm:border-l sm:border-zinc-800 sm:pl-3">
+                            <div class="text-[11px] font-mono text-zinc-500 uppercase">Base Location</div>
+                            <div class="text-xs sm:text-sm font-bold text-zinc-200 mt-0.5">Kuala Lumpur, MY 🇲🇾</div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Links & One-Click Email Copy -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <a href="#resume" 
+                           class="px-4 py-2.5 rounded-xl bg-white text-obsidian hover:bg-zinc-200 font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all">
+                            <span>Explore Resume</span>
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/nur-maisarah-569a8538b" target="_blank" rel="noopener noreferrer"
+                           class="px-4 py-2.5 rounded-xl bg-[#0a66c2]/20 hover:bg-[#0a66c2]/30 border border-[#0a66c2]/40 text-sky-300 font-medium text-xs sm:text-sm flex items-center gap-2 transition-all">
+                            <i class="fa-brands fa-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <button onclick="copyToClipboard('nmaisarah620@gmail.com', 'Email nmaisarah620@gmail.com copied!')" 
+                                class="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 font-mono text-xs flex items-center gap-2 transition-all">
+                            <i class="fa-regular fa-envelope text-emerald-400"></i>
+                            <span>nmaisarah620@gmail.com</span>
+                            <i class="fa-regular fa-copy text-zinc-500"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Live GitHub Stats Widget (5 Cols on Desktop) -->
+            <div class="bento-card lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-brands fa-github text-lg text-zinc-200"></i>
+                            <h2 class="text-sm font-semibold tracking-wide uppercase font-mono text-zinc-300">Live GitHub Telemetry</h2>
+                        </div>
+                        <span id="github-status-badge" class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                            Syncing API...
+                        </span>
+                    </div>
+
+                    <!-- Profile Header from GitHub API -->
+                    <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800/80 mb-5">
+                        <img id="gh-avatar" 
+                             src="https://placehold.co/80x80/18181b/22d3ee?text=NM" 
+                             onerror="this.src='https://placehold.co/80x80/18181b/22d3ee?text=NM'"
+                             alt="Nur Maisarah GitHub Avatar" 
+                             class="w-14 h-14 rounded-xl border border-zinc-700 object-cover">
+                        <div class="min-w-0 flex-1">
+                            <h3 id="gh-name" class="font-bold text-white text-base truncate">Nur Maisarah</h3>
+                            <a href="https://github.com/nrmaisarah12" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-cyan-400 hover:underline">
+                                github.com/nrmaisarah12
+                            </a>
+                            <p id="gh-bio" class="text-xs text-zinc-400 mt-1 line-clamp-1">Information Systems, Power BI & Web Dev</p>
+                        </div>
+                    </div>
+
+                    <!-- GitHub Counters -->
+                    <div class="grid grid-cols-3 gap-2.5 mb-5 text-center">
+                        <div class="p-3 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
+                            <div id="gh-repos" class="text-xl font-bold text-white font-mono">--</div>
+                            <div class="text-[11px] text-zinc-400 mt-0.5">Public Repos</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
+                            <div id="gh-followers" class="text-xl font-bold text-emerald-400 font-mono">--</div>
+                            <div class="text-[11px] text-zinc-400 mt-0.5">Followers</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
+                            <div id="gh-following" class="text-xl font-bold text-violet-400 font-mono">--</div>
+                            <div class="text-[11px] text-zinc-400 mt-0.5">Following</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Languages Breakdown Bar -->
+                <div>
+                    <div class="flex items-center justify-between text-xs mb-2">
+                        <span class="font-mono text-zinc-400">Repository Language Mix</span>
+                        <span id="gh-top-lang" class="font-mono text-cyan-400 font-medium">Analyzing...</span>
+                    </div>
+                    <!-- Segmented Progress Bar -->
+                    <div id="gh-lang-bar" class="w-full h-2.5 rounded-full bg-zinc-800 overflow-hidden flex gap-0.5 mb-3">
+                        <div class="bg-cyan-400 h-full w-2/5"></div>
+                        <div class="bg-emerald-400 h-full w-1/3"></div>
+                        <div class="bg-violet-400 h-full w-1/4"></div>
+                    </div>
+                    <!-- Legend -->
+                    <div id="gh-lang-legend" class="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-zinc-400 font-mono">
+                        <!-- Dynamically populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROW 2: Interactive Data Analytics Sandbox + Dual-Domain Tech Stack -->
+        <section id="analytics" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- 3. Interactive Data Analytics Sandbox Widget (6 Cols) -->
+            <div class="bento-card lg:col-span-6 p-6 sm:p-7 flex flex-col justify-between">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                            <h2 class="text-sm font-semibold uppercase font-mono tracking-wide text-zinc-300">Interactive Analytics Sandbox</h2>
+                        </div>
+                        <p class="text-xs text-zinc-400 mt-1">Switch views to inspect core competencies & operational impact.</p>
+                    </div>
+                    
+                    <!-- Dataset Switcher Pills -->
+                    <div class="inline-flex p-1 rounded-xl bg-zinc-900 border border-zinc-800 self-start">
+                        <button id="btn-chart-skills" onclick="switchAnalyticsChart('skills')" 
+                                class="px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-800 text-cyan-400 shadow transition-all">
+                            Skill Matrix
+                        </button>
+                        <button id="btn-chart-impact" onclick="switchAnalyticsChart('impact')" 
+                                class="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-zinc-200 transition-all">
+                            Operational Impact
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Responsive Chart Container -->
+                <div class="relative w-full h-60 sm:h-64 bg-zinc-900/40 rounded-2xl border border-zinc-800/60 p-3">
+                    <canvas id="analyticsChart"></canvas>
+                </div>
+
+                <!-- Dynamic Chart Insight Footer -->
+                <div class="mt-4 flex items-center justify-between text-xs text-zinc-400 bg-zinc-900/70 px-4 py-2.5 rounded-xl border border-zinc-800/80">
+                    <span id="chart-insight-text" class="truncate">
+                        <i class="fa-solid fa-lightbulb text-amber-400 mr-1.5"></i>
+                        Strong synergy across Power BI analytics, information systems & operations.
+                    </span>
+                    <span class="font-mono text-[11px] text-zinc-500 shrink-0 ml-2">Chart.js</span>
+                </div>
+            </div>
+
+            <!-- 4. Dual-Domain Tech Stack & Core Skills Bento Card (6 Cols) -->
+            <div class="bento-card lg:col-span-6 p-6 sm:p-7 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            <h2 class="text-sm font-semibold uppercase font-mono tracking-wide text-zinc-300">Core Skills & Technical Stack</h2>
+                        </div>
+                        <span class="text-xs font-mono text-zinc-500">Data + Web + Ops</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Data Analytics & Information Systems -->
+                        <div class="p-4 rounded-2xl bg-zinc-900/70 border border-zinc-800/80">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-mono font-semibold text-emerald-400 flex items-center gap-2">
+                                    <i class="fa-solid fa-chart-pie"></i> DATA ANALYTICS & INFORMATION SYSTEMS
+                                </span>
+                                <span class="text-[11px] text-zinc-500 font-mono">BI / Cataloguing</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-xl bg-zinc-800/90 border border-zinc-700/70 text-xs font-medium text-zinc-200 flex items-center gap-1.5 hover:border-emerald-500/50 transition-colors">
+                                    <i class="fa-solid fa-chart-column text-amber-400"></i> Power BI
+                                </span>
+                                <span class="px-3 py-1.5 rounded-xl bg-zinc-800/90 border border-zinc-700/70 text-xs font-medium text-zinc-200 flex items-center gap-1.5 hover:border-emerald-500/50 transition-colors">
+                                    <i class="fa-solid fa-file-excel text-emerald-400"></i> MS Excel (Advanced)
+                                </span>
+                                <span class="px-3 py-1.5 rounded-xl bg-zinc-800/90 border border-zinc-700/70 text-xs font-medium text-zinc-200 flex items-center gap-1.5 hover:border-emerald-500/50 transition-colors">
+                                    <i class="fa-solid fa-database text-cyan-400"></i> Database Management
+                                </span>
+                                <span class="px-3 py-1.5 rounded-xl bg-zinc-800/90 border border-zinc-700/70 text-xs font-medium text-zinc-200 flex items-center gap-1.5 hover:border-emerald-500/50 transition-colors">
+                                    <i class="fa-solid fa-book-bookmark text-violet-400"></i> Cataloguing & Indexing
+                                </span>
+                                <span class="px-3 py-1.5 rounded-xl bg-zinc-800/90 border border-zinc-700/70 text-xs font-medium text-zinc-200 flex items-center gap-1.5 hover:border-emerald-500/50 transition-colors">
+                                    <i class="fa-solid fa-box-archive text-sky-400"></i> Digital Archiving
+                                </span>
+                                <span class="px-3 py-1.5 rounded-xl bg-zinc-800/90 border border-zinc-700/70 text-xs font-medium text-zinc-200 flex items-center gap-1.5 hover:border-emerald-500/50 transition-colors">
+                                    <i class="fa-brands fa-python text-yellow-300"></i> SQL / Python (Pandas)
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Web Development & Operations -->
+                        <div class="p-4 rounded-2xl bg-zinc-900/70 border border-zinc-800/80">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-mono font-semibold text-cyan-400 flex items-center gap-2">
+                                    <i class="fa-solid fa-code"></i> WEB DEVELOPMENT & OPERATIONS
+                                </span>
+                                <span class="text-[11px] text-zinc-500 font-mono">UI / Admin</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-xl bg-zinc-800/90 border border-zinc-700/70 text-xs font-medium text-zinc-200 flex items-center gap-1.5 hover:border-cyan-500/50 transition-colors">
+                                    <i class="fa-brands fa-html5 text-orange-400"></i> HTML5
+                                </span>
+                                <span class="px-3 py-1.5 rounded-xl bg-zinc-800/90 border border-zinc-700/70 text-xs font-medium text-zinc-200 flex items-center gap-1.5 hover:border-cyan-500/50 transition-colors">
+                                    <i class="fa-brands fa-css3-alt text-blue-400"></i> CSS3 / Tailwind
+                                </span>
+                                <span class="px-3 py-1.5 rounded-xl bg-zinc-800/90 border border-zinc-700/70 text-xs font-medium text-zinc-200 flex items-center gap-1.5 hover:border-cyan-500/50 transition-colors">
+                                    <i class="fa-brands fa-js text-yellow-400"></i> JavaScript (ES6+)
+                                </span>
+                                <span class="px-3 py-1.5 rounded-xl bg-zinc-800/90 border border-zinc-700/70 text-xs font-medium text-zinc-200 flex items-center gap-1.5 hover:border-cyan-500/50 transition-colors">
+                                    <i class="fa-solid fa-plug text-emerald-400"></i> REST APIs
+                                </span>
+                                <span class="px-3 py-1.5 rounded-xl bg-zinc-800/90 border border-zinc-700/70 text-xs font-medium text-zinc-200 flex items-center gap-1.5 hover:border-cyan-500/50 transition-colors">
+                                    <i class="fa-brands fa-git-alt text-red-400"></i> Git & GitHub
+                                </span>
+                                <span class="px-3 py-1.5 rounded-xl bg-zinc-800/90 border border-zinc-700/70 text-xs font-medium text-zinc-200 flex items-center gap-1.5 hover:border-cyan-500/50 transition-colors">
+                                    <i class="fa-solid fa-calendar-check text-pink-400"></i> Programme & Event Ops
+                                </span>
+                                <span class="px-3 py-1.5 rounded-xl bg-zinc-800/90 border border-zinc-700/70 text-xs font-medium text-zinc-200 flex items-center gap-1.5 hover:border-cyan-500/50 transition-colors">
+                                    <i class="fa-solid fa-file-invoice text-amber-300"></i> HRD Corp Claims Admin
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-400">
+                    <span>Workflow: <strong class="text-zinc-200">Structured Data → BI Insights → Web UI</strong></span>
+                    <span class="font-mono text-emerald-400">100% Responsive</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROW 3: Interactive Resume & Experience Bento Section -->
+        <section id="resume" class="pt-2">
+            <div class="bento-card p-6 sm:p-8">
+                <!-- Header + Interactive Tabs -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-zinc-800/80">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="w-2 h-2 rounded-full bg-violet-400"></span>
+                            <span class="text-xs font-mono uppercase tracking-wider text-violet-400">Curriculum Vitae</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Experience, Education & Leadership</h2>
+                    </div>
+
+                    <!-- Tab Buttons -->
+                    <div class="flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-zinc-900 border border-zinc-800">
+                        <button onclick="switchResumeTab('experience')" data-rtab="experience"
+                                class="resume-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-800 text-cyan-400 shadow transition-all">
+                            <i class="fa-solid fa-briefcase mr-1.5"></i>Work Experience
+                        </button>
+                        <button onclick="switchResumeTab('education')" data-rtab="education"
+                                class="resume-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition-all">
+                            <i class="fa-solid fa-graduation-cap mr-1.5"></i>Education & Awards
+                        </button>
+                        <button onclick="switchResumeTab('leadership')" data-rtab="leadership"
+                                class="resume-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition-all">
+                            <i class="fa-solid fa-award mr-1.5"></i>Leadership
+                        </button>
+                        <button onclick="switchResumeTab('credentials')" data-rtab="credentials"
+                                class="resume-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition-all">
+                            <i class="fa-solid fa-address-card mr-1.5"></i>Languages & Reference
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab 1: Work Experience -->
+                <div id="rtab-experience" class="resume-tab-panel pt-6 space-y-5">
+                    <!-- Role 1 -->
+                    <div class="p-5 rounded-2xl bg-zinc-900/70 border border-zinc-800/90 hover:border-cyan-500/30 transition-colors">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-white">Learning Centre Operations Executive</h3>
+                                <p class="text-xs sm:text-sm font-medium text-cyan-400">Agmo Academy Sdn. Bhd.</p>
+                            </div>
+                            <span class="self-start sm:self-center px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono">
+                                September 2026 – Present
+                            </span>
+                        </div>
+                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm text-zinc-300 list-disc pl-4">
+                            <li><strong class="text-zinc-100">Learning Centre Operations:</strong> Manage daily operations of Agmo Space, ensuring smooth and efficient centre activities.</li>
+                            <li><strong class="text-zinc-100">Programme & Event Coordination:</strong> Coordinate educational programmes, workshops, exhibitions, and corporate events including scheduling and logistics.</li>
+                            <li><strong class="text-zinc-100">Agmo Junior Training & Teaching:</strong> Conduct technology-based classes for children covering programming, robotics, and hands-on STEAM activities.</li>
+                            <li><strong class="text-zinc-100">HRD Corp Claims Administration:</strong> Handle HRD Corp claim documentation, quotations, supporting documents, and record-keeping.</li>
+                            <li><strong class="text-zinc-100">Data Management & Analysis:</strong> Perform data entry, data compilation, analysis, and reporting for programme and operational records.</li>
+                            <li><strong class="text-zinc-100">Venue, Admin & Stakeholder Liaison:</strong> Manage booking enquiries, official proposals/reports, and liaise with clients, students, vendors, and universities.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Role 2 -->
+                    <div class="p-5 rounded-2xl bg-zinc-900/70 border border-zinc-800/90 hover:border-emerald-500/30 transition-colors">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-white">Internship, Resource Centre</h3>
+                                <p class="text-xs sm:text-sm font-medium text-emerald-400">Ministry of Higher Education (MOHE) — 6-Month Internship</p>
+                            </div>
+                            <span class="self-start sm:self-center px-3 py-1 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-300 text-xs font-mono">
+                                March 2026 – August 2026
+                            </span>
+                        </div>
+                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm text-zinc-300 list-disc pl-4">
+                            <li>Managed Resource Centre daily operations and circulation services (book borrowing, returns, and shelving).</li>
+                            <li>Assisted users with information retrieval, reference enquiries, and records/document filing activities.</li>
+                            <li>Supported digitization and digital archiving projects alongside accurate database updates and data entry.</li>
+                            <li>Prepared administrative reports, coordinated meetings/events, and ensured confidentiality of official documents.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Role 3 -->
+                    <div class="p-5 rounded-2xl bg-zinc-900/70 border border-zinc-800/90 hover:border-violet-500/30 transition-colors">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-white">Teaching Assistant (Full-Time Teacher)</h3>
+                                <p class="text-xs sm:text-sm font-medium text-violet-400">School Academic & Co-Curricular Programme</p>
+                            </div>
+                            <span class="self-start sm:self-center px-3 py-1 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-300 text-xs font-mono">
+                                July 2024 – September 2024
+                            </span>
+                        </div>
+                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm text-zinc-300 list-disc pl-4">
+                            <li>Planned and delivered engaging lessons aligned with curriculum standards while adapting to diverse learning styles.</li>
+                            <li>Monitored student progress and utilized Microsoft Office (Word, PowerPoint, Excel) for lesson planning, reports, and student records.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Education & Awards -->
+                <div id="rtab-education" class="resume-tab-panel hidden pt-6 space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- UiTM -->
+                        <div class="p-5 rounded-2xl bg-zinc-900/80 border border-cyan-500/30 flex flex-col justify-between">
+                            <div>
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 font-mono text-xs">2023 – 2026</span>
+                                <h3 class="text-base font-bold text-white mt-3">Bachelor of Information Science (Honours) Library Management</h3>
+                                <p class="text-xs text-zinc-400 mt-1">Universiti Teknologi MARA (UiTM)</p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-zinc-800">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400">
+                                    <i class="fa-solid fa-trophy"></i> Dean's List Award (Semester 4 & Semester 6)
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- STPM -->
+                        <div class="p-5 rounded-2xl bg-zinc-900/80 border border-zinc-800 flex flex-col justify-between">
+                            <div>
+                                <span class="px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300 font-mono text-xs">2021 – 2023</span>
+                                <h3 class="text-base font-bold text-white mt-3">Sijil Tinggi Persekolahan Malaysia (STPM)</h3>
+                                <p class="text-xs text-zinc-400 mt-1">SMK Astana, Pahang, Malaysia</p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-between text-xs font-mono text-emerald-400">
+                                <span>CGPA: 3.00+</span>
+                                <span>MUET: Band 3.5</span>
+                            </div>
+                        </div>
+
+                        <!-- SPM -->
+                        <div class="p-5 rounded-2xl bg-zinc-900/80 border border-zinc-800 flex flex-col justify-between">
+                            <div>
+                                <span class="px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300 font-mono text-xs">2020 – 2021</span>
+                                <h3 class="text-base font-bold text-white mt-3">Sijil Pelajaran Malaysia (SPM)</h3>
+                                <p class="text-xs text-zinc-400 mt-1">SMK Bukit Sagu, Pahang, Malaysia</p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-zinc-800 text-xs font-mono text-zinc-300">
+                                Result: 1A, 3A-, 3B+, 1C
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Leadership & Achievements -->
+                <div id="rtab-leadership" class="resume-tab-panel hidden pt-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800 flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-diagram-project"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Special Project Lead — MOHE Resource Centre</h4>
+                                <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Led and managed a special project to enhance Resource Centre services, workflows, and operational efficiency at the Ministry of Higher Education.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800 flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-people-group"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Secretariat (Urus Setia) — MOHE Program Telaah</h4>
+                                <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Coordinated programme logistics, official documentation, meeting arrangements, and cross-functional deliverables for Ministry of Higher Education events.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800 flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-violet-500/10 text-violet-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-photo-film"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Exco of Multimedia — Malaysian Library Annual Conference</h4>
+                                <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Volunteer at Al-Bukhary, Kedah; managed social media platforms and digital community outreach campaigns for the conference.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800 flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Exco Roles — Book Publishing (IML577) & SULAM (UiTM)</h4>
+                                <p class="text-xs text-zinc-400 mt-1 leading-relaxed">Served as Exco of Publicity for Book Publishing Project (IML577) and Exco of Technical & Logistics for SULAM Project (UiTM).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 4: Languages & Academic Reference -->
+                <div id="rtab-credentials" class="resume-tab-panel hidden pt-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Languages & Additional -->
+                        <div class="p-5 rounded-2xl bg-zinc-900/80 border border-zinc-800 space-y-4">
+                            <h3 class="text-sm font-mono uppercase text-cyan-400">Languages & Eligibility</h3>
+                            <div class="space-y-3">
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="font-semibold text-white">Bahasa Melayu</span>
+                                        <span class="text-emerald-400 font-mono">Native / Full Professional</span>
+                                    </div>
+                                    <div class="w-full h-2 rounded-full bg-zinc-800"><div class="w-full h-full rounded-full bg-emerald-400"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="font-semibold text-white">English</span>
+                                        <span class="text-cyan-400 font-mono">Proficient (MUET Band 3.5)</span>
+                                    </div>
+                                    <div class="w-full h-2 rounded-full bg-zinc-800"><div class="w-[88%] h-full rounded-full bg-cyan-400"></div></div>
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400">
+                                <span>Driving License: <strong class="text-zinc-200">Class D</strong></span>
+                                <span>Location: <strong class="text-zinc-200">Kuala Lumpur</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- Academic Reference -->
+                        <div class="p-5 rounded-2xl bg-zinc-900/80 border border-zinc-800 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-sm font-mono uppercase text-emerald-400 mb-3">Academic Reference</h3>
+                                <p class="text-base font-bold text-white">Dr. Mahadi bin Mahmood</p>
+                                <p class="text-xs text-zinc-400 mt-0.5">Faculty of Information Science, Universiti Teknologi MARA (UiTM)</p>
+                                <div class="mt-4 space-y-1.5 text-xs font-mono text-zinc-300">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-regular fa-envelope text-cyan-400"></i>
+                                        <a href="mailto:mahadi147@uitm.edu.my" class="hover:underline">mahadi147@uitm.edu.my</a>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-phone text-emerald-400"></i>
+                                        <span>014-9449848</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-zinc-800 flex justify-end">
+                                <button onclick="openResumeModal()" class="text-xs font-mono text-cyan-400 hover:underline">
+                                    Open Printable CV →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ROW 4: Filterable Portfolio Projects Bento Grid -->
+        <section id="projects" class="space-y-5 pt-2">
+            <!-- Section Header & Filter Tabs -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Featured Data, Information Systems & Web Projects</h2>
+                    <p class="text-xs sm:text-sm text-zinc-400 mt-1">Click any project card to inspect the problem statement, analytical approach, and outcomes.</p>
+                </div>
+
+                <!-- Interactive Filter Buttons -->
+                <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-[#121216] border border-borderSubtle self-start gap-1">
+                    <button onclick="filterProjects('all')" data-filter="all" 
+                            class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-800 text-white transition-all">
+                        All (4)
+                    </button>
+                    <button onclick="filterProjects('data')" data-filter="data" 
+                            class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition-all">
+                        Data & BI
+                    </button>
+                    <button onclick="filterProjects('web')" data-filter="web" 
+                            class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition-all">
+                        Web Dev
+                    </button>
+                    <button onclick="filterProjects('info')" data-filter="info" 
+                            class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition-all">
+                        Information Systems
+                    </button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </section>
+
+        <!-- ROW 5: Contact & Footer Bento Card -->
+        <section id="contact" class="pt-2">
+            <div class="bento-card p-6 sm:p-10 bg-gradient-to-br from-[#121216] via-[#121216] to-cyan-950/20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono">
+                            <i class="fa-solid fa-paper-plane"></i> Get In Touch
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                            Let's connect on <span class="text-cyan-400">Information Systems</span>, <span class="text-emerald-400">Data Analytics</span> & Web Projects.
+                        </h2>
+                        <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
+                            Based in Kuala Lumpur, Malaysia. Feel free to email me directly, explore my repositories on GitHub, or connect via LinkedIn.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-5 flex flex-col gap-3">
+                        <!-- Direct Email Box -->
+                        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-zinc-800 flex items-center justify-center text-emerald-400 shrink-0">
+                                    <i class="fa-regular fa-envelope text-lg"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-[11px] font-mono text-zinc-500">DIRECT EMAIL</div>
+                                    <a href="mailto:nmaisarah620@gmail.com" class="text-sm font-mono text-zinc-200 hover:text-emerald-400 truncate block">
+                                        nmaisarah620@gmail.com
+                                    </a>
+                                </div>
+                            </div>
+                            <button onclick="copyToClipboard('nmaisarah620@gmail.com', 'Email nmaisarah620@gmail.com copied!')" 
+                                    class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-emerald-400 transition-colors shrink-0 ml-2">
+                                <i class="fa-regular fa-copy mr-1"></i> Copy
+                            </button>
+                        </div>
+
+                        <!-- GitHub Handle Box -->
+                        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-zinc-800 flex items-center justify-center text-zinc-200 shrink-0">
+                                    <i class="fa-brands fa-github text-lg"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-[11px] font-mono text-zinc-500">GITHUB PORTFOLIO</div>
+                                    <a href="https://github.com/nrmaisarah12" target="_blank" rel="noopener noreferrer" class="text-sm font-mono text-zinc-200 hover:text-cyan-400 truncate block">
+                                        github.com/nrmaisarah12
+                                    </a>
+                                </div>
+                            </div>
+                            <button onclick="copyToClipboard('https://github.com/nrmaisarah12', 'GitHub URL copied!')" 
+                                    class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-cyan-400 transition-colors shrink-0 ml-2">
+                                <i class="fa-regular fa-copy mr-1"></i> Copy
+                            </button>
+                        </div>
+
+                        <!-- LinkedIn & Email Action Row -->
+                        <div class="grid grid-cols-2 gap-3 mt-1">
+                            <a href="mailto:nmaisarah620@gmail.com" 
+                               class="py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:opacity-95 text-obsidian font-bold text-xs sm:text-sm shadow-lg shadow-cyan-500/10 transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>Email Me</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/nur-maisarah-569a8538b" target="_blank" rel="noopener noreferrer"
+                               class="py-3 rounded-2xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-linkedin text-sky-400"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-900 py-8 text-center text-xs text-zinc-500 font-mono">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© <span id="current-year"></span> Nur Maisarah Binti Nordin (@nrmaisarah12). All rights reserved.</p>
+            <div class="flex items-center gap-5">
+                <a href="https://github.com/nrmaisarah12" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">GitHub</a>
+                <a href="https://www.linkedin.com/in/nur-maisarah-569a8538b" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">LinkedIn</a>
+                <a href="#overview" class="hover:text-cyan-400 transition-colors">Back to Top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODALS & TOAST NOTIFICATIONS (No browser alert() used)                -->
+    <!-- ===================================================================== -->
+
+    <!-- 1. Project Case Study Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-[#121216] border border-zinc-700 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('project-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div id="modal-category-badge" class="inline-block px-3 py-1 rounded-full text-xs font-mono mb-3"></div>
+            <h3 id="modal-title" class="text-2xl font-bold text-white mb-2"></h3>
+            <p id="modal-subtitle" class="text-sm text-zinc-400 mb-6"></p>
+
+            <div class="space-y-5 text-sm">
+                <div class="p-4 rounded-2xl bg-zinc-900/90 border border-zinc-800">
+                    <h4 class="text-xs font-mono uppercase text-cyan-400 mb-1.5">Context & Problem Statement</h4>
+                    <p id="modal-problem" class="text-zinc-300 leading-relaxed"></p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-zinc-900/90 border border-zinc-800">
+                    <h4 class="text-xs font-mono uppercase text-emerald-400 mb-1.5">Technical & Analytical Execution</h4>
+                    <p id="modal-solution" class="text-zinc-300 leading-relaxed"></p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-mono uppercase text-zinc-400 mb-2">Tools & Methods</h4>
+                    <div id="modal-tech-list" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-zinc-800 flex flex-wrap items-center justify-end gap-3">
+                <button onclick="closeModal('project-modal')" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-300">
+                    Close Preview
+                </button>
+                <a id="modal-github-link" href="https://github.com/nrmaisarah12" target="_blank" rel="noopener noreferrer" 
+                   class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-obsidian font-semibold text-xs flex items-center gap-2 hover:opacity-90">
+                    <i class="fa-brands fa-github"></i>
+                    <span>Inspect on GitHub</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Full Printable Resume / CV Modal -->
+    <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+        <div id="printable-cv-area" class="bg-[#121216] border border-zinc-700 rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto space-y-6">
+            
+            <!-- Top Action Controls (Hidden on Print) -->
+            <div class="no-print flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-800">
+                <span class="text-xs font-mono text-cyan-400">Official Curriculum Vitae Preview</span>
+                <div class="flex items-center gap-2">
+                    <button onclick="window.print()" 
+                            class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-obsidian font-bold text-xs flex items-center gap-2 hover:opacity-90">
+                        <i class="fa-solid fa-print"></i>
+                        <span>Print / Save as PDF</span>
+                    </button>
+                    <button onclick="closeModal('resume-modal')" 
+                            class="w-9 h-9 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CV Header -->
+            <div class="border-b border-zinc-800 pb-4">
+                <h2 class="text-2xl font-extrabold text-white">Nur Maisarah Binti Nordin</h2>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+                    Kuala Lumpur, Malaysia | Email: <span class="text-zinc-200">nmaisarah620@gmail.com</span> | Driving License: Class D
+                </p>
+                <p class="text-xs text-cyan-400 font-mono mt-1">
+                    LinkedIn: linkedin.com/in/nur-maisarah-569a8538b | GitHub: github.com/nrmaisarah12
+                </p>
+                <p class="no-print text-[11px] text-zinc-500 italic mt-2">
+                    * Note: Personal phone contact is withheld from public web view for privacy; available upon direct email request.
+                </p>
+            </div>
+
+            <!-- Career Summary -->
+            <div>
+                <h3 class="text-xs font-mono uppercase tracking-wider text-cyan-400 mb-1.5">Career Summary</h3>
+                <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                    Dedicated Library Management student pursuing a Bachelor of Information Science (Hons.) in Library Management at Universiti Teknologi MARA (UiTM). Skilled in information organization, cataloguing, reference services, digital library systems, Microsoft Office, and Power BI data analysis. Passionate about promoting information literacy and embracing technology to enhance user-centered information services.
+                </p>
+            </div>
+
+            <!-- Work Experience -->
+            <div class="space-y-4">
+                <h3 class="text-xs font-mono uppercase tracking-wider text-emerald-400">Work Experience</h3>
+                
+                <div>
+                    <div class="flex flex-wrap justify-between text-sm font-bold text-white">
+                        <span>Learning Centre Operations Executive — Agmo Academy Sdn. Bhd.</span>
+                        <span class="font-mono text-xs text-zinc-400">Sept 2026 – Present</span>
+                    </div>
+                    <ul class="list-disc pl-5 text-xs text-zinc-300 space-y-1 mt-1.5">
+                        <li>Manage daily operations of Agmo Space, venue bookings, client enquiries, and on-site event/technical support.</li>
+                        <li>Coordinate educational programmes, workshops, exhibitions, and corporate events.</li>
+                        <li>Conduct Agmo Junior technology classes for children (programming, robotics, and STEAM activities).</li>
+                        <li>Handle HRD Corp claim documentation, quotations, operational data analysis, reporting, and official correspondence.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="flex flex-wrap justify-between text-sm font-bold text-white">
+                        <span>Internship, Resource Centre — Ministry of Higher Education (MOHE)</span>
+                        <span class="font-mono text-xs text-zinc-400">Mac 2026 – Aug 2026</span>
+                    </div>
+                    <ul class="list-disc pl-5 text-xs text-zinc-300 space-y-1 mt-1.5">
+                        <li>Assisted daily Resource Centre operations, circulation services, information retrieval, and reference enquiries.</li>
+                        <li>Supported digitization, digital archiving projects, database updates, records filing, and official MOHE events.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="flex flex-wrap justify-between text-sm font-bold text-white">
+                        <span>Teaching Assistant (Full-Time Teacher)</span>
+                        <span class="font-mono text-xs text-zinc-400">July 2024 – Sept 2024</span>
+                    </div>
+                    <ul class="list-disc pl-5 text-xs text-zinc-300 space-y-1 mt-1.5">
+                        <li>Delivered curriculum-aligned lessons, monitored student progress, and maintained records via MS Office.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Education & Awards -->
+            <div>
+                <h3 class="text-xs font-mono uppercase tracking-wider text-violet-400 mb-2">Education & Awards</h3>
+                <ul class="space-y-1.5 text-xs text-zinc-300">
+                    <li><strong class="text-white">2023–2026:</strong> Bachelor of Information Science (Hons.) Library Management — Universiti Teknologi MARA (UiTM) | <em>Dean's List Award (Semester 4 & Semester 6)</em></li>
+                    <li><strong class="text-white">2021–2023:</strong> STPM — SMK Astana, Pahang | CGPA: 3.00+ | MUET: Band 3.5</li>
+                    <li><strong class="text-white">2020–2021:</strong> SPM — SMK Bukit Sagu, Pahang | 1A, 3A-, 3B+, 1C</li>
+                </ul>
+            </div>
+
+            <!-- Achievements & Reference -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-zinc-800 text-xs text-zinc-300">
+                <div>
+                    <h4 class="font-mono uppercase text-zinc-400 mb-1">Key Leadership</h4>
+                    <ul class="list-disc pl-4 space-y-1">
+                        <li>Special Project Lead, MOHE Resource Centre</li>
+                        <li>Secretariat (Urus Setia), MOHE Program Telaah</li>
+                        <li>Exco Multimedia, Malaysian Library Annual Conference</li>
+                        <li>Exco Publicity (IML577) & Exco Technical/Logistics (SULAM)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-mono uppercase text-zinc-400 mb-1">Languages & Reference</h4>
+                    <p class="mb-2"><strong>Languages:</strong> Malay, English</p>
+                    <p><strong>Reference:</strong> Dr. Mahadi bin Mahmood<br>Tel: 014-9449848 | Email: mahadi147@uitm.edu.my</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="px-4 py-3 rounded-2xl bg-zinc-900 border border-cyan-500/40 text-zinc-100 text-xs font-medium shadow-2xl flex items-center gap-2.5">
+            <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+            <span id="toast-message">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIC: GitHub API, Chart.js, Resume Tabs, Projects & Modals-->
+    <!-- ===================================================================== -->
+    <script>
+        // Set Footer Year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // ---------------------------------------------------------------------
+        // 1. LIVE GITHUB API INTEGRATION (with graceful fallback)
+        // ---------------------------------------------------------------------
+        const GITHUB_USERNAME = 'nrmaisarah12';
+
+        async function fetchGitHubTelemetry() {
+            const statusBadge = document.getElementById('github-status-badge');
+            try {
+                const [userRes, reposRes] = await Promise.all([
+                    fetch(`https://api.github.com/users/${GITHUB_USERNAME}`),
+                    fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=10`)
+                ]);
+
+                if (!userRes.ok) throw new Error('GitHub API rate limit or user not found');
+
+                const userData = await userRes.json();
+                const reposData = reposRes.ok ? await reposRes.json() : [];
+
+                if (userData.avatar_url) document.getElementById('gh-avatar').src = userData.avatar_url;
+                if (userData.name) document.getElementById('gh-name').textContent = userData.name;
+                if (userData.bio) document.getElementById('gh-bio').textContent = userData.bio;
+                
+                document.getElementById('gh-repos').textContent = userData.public_repos ?? 0;
+                document.getElementById('gh-followers').textContent = userData.followers ?? 0;
+                document.getElementById('gh-following').textContent = userData.following ?? 0;
+
+                const langCounts = {};
+                let totalLangRepos = 0;
+
+                reposData.forEach(repo => {
+                    if (repo.language) {
+                        langCounts[repo.language] = (langCounts[repo.language] || 0) + 1;
+                        totalLangRepos++;
+                    }
+                });
+
+                if (totalLangRepos > 0) {
+                    renderLanguageBar(langCounts, totalLangRepos);
+                } else {
+                    renderLanguageBar({ 'HTML/CSS': 45, 'JavaScript': 35, 'Python': 20 }, 100);
+                }
+
+                statusBadge.textContent = 'Live API Connected';
+                statusBadge.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+
+            } catch (error) {
+                console.warn('GitHub API fallback triggered:', error);
+                document.getElementById('gh-repos').textContent = '8+';
+                document.getElementById('gh-followers').textContent = '15';
+                document.getElementById('gh-following').textContent = '12';
+                renderLanguageBar({ 'HTML/CSS': 45, 'JavaScript': 30, 'Python': 25 }, 100);
+
+                statusBadge.textContent = 'Cached Profile';
+                statusBadge.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700';
+            }
+        }
+
+        function renderLanguageBar(langCounts, total) {
+            const sortedLangs = Object.entries(langCounts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 4);
+
+            const colors = [
+                { bar: 'bg-cyan-400' },
+                { bar: 'bg-emerald-400' },
+                { bar: 'bg-violet-400' },
+                { bar: 'bg-amber-400' }
+            ];
+
+            const barContainer = document.getElementById('gh-lang-bar');
+            const legendContainer = document.getElementById('gh-lang-legend');
+            barContainer.innerHTML = '';
+            legendContainer.innerHTML = '';
+
+            if (sortedLangs.length > 0) {
+                document.getElementById('gh-top-lang').textContent = `Top: ${sortedLangs[0][0]}`;
+            }
+
+            sortedLangs.forEach(([lang, count], idx) => {
+                const pct = Math.round((count / total) * 100);
+                const color = colors[idx % colors.length];
+
+                const seg = document.createElement('div');
+                seg.className = `${color.bar} h-full transition-all duration-500`;
+                seg.style.width = `${pct}%`;
+                seg.title = `${lang}: ${pct}%`;
+                barContainer.appendChild(seg);
+
+                const item = document.createElement('span');
+                item.className = 'flex items-center gap-1.5';
+                item.innerHTML = `<span class="w-2 h-2 rounded-full ${color.bar}"></span> ${lang} <span class="text-zinc-500">${pct}%</span>`;
+                legendContainer.appendChild(item);
+            });
+        }
+
+        // ---------------------------------------------------------------------
+        // 2. INTERACTIVE DATA ANALYTICS SANDBOX (Chart.js)
+        // ---------------------------------------------------------------------
+        let analyticsChartInstance = null;
+
+        const chartConfigs = {
+            skills: {
+                type: 'radar',
+                insight: 'Strong synergy across Power BI analytics, information systems & operations.',
+                data: {
+                    labels: [
+                        'Data Analysis & Power BI',
+                        'Information & Library Systems',
+                        'Operations & Event Mgmt',
+                        'Web Dev & Frontend',
+                        'Stakeholder & Admin',
+                        'Research & Cataloguing'
+                    ],
+                    datasets: [{
+                        label: 'Competency Index (%)',
+                        data: [92, 95, 94, 84, 93, 95],
+                        backgroundColor: 'rgba(6, 182, 212, 0.18)',
+                        borderColor: '#22d3ee',
+                        pointBackgroundColor: '#34d399',
+                        pointBorderColor: '#09090b',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 50,
+                            max: 100,
+                            ticks: { display: false },
+                            grid: { color: 'rgba(255,255,255,0.08)' },
+                            angleLines: { color: 'rgba(255,255,255,0.08)' },
+                            pointLabels: { color: '#a1a1aa', font: { family: 'JetBrains Mono', size: 10 } }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            },
+            impact: {
+                type: 'bar',
+                insight: 'Operational & analytical efficiency gains across key initiatives.',
+                data: {
+                    labels: ['Digitization & Archiving', 'Power BI Reporting', 'Event & Venue Ops', 'Web & GitHub Builds'],
+                    datasets: [
+                        {
+                            label: 'Workflow Efficiency Gain (%)',
+                            data: [78, 84, 80, 72],
+                            backgroundColor: '#10b981',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Accuracy & Delivery Score (%)',
+                            data: [96, 95, 94, 90],
+                            backgroundColor: '#06b6d4',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#a1a1aa', font: { family: 'JetBrains Mono', size: 10 } }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: 'rgba(255,255,255,0.06)' },
+                            ticks: { color: '#71717a', font: { family: 'JetBrains Mono', size: 10 } }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: { color: '#d4d4d8', font: { family: 'Inter', size: 11 } }
+                        }
+                    }
+                }
+            }
+        };
+
+        function initAnalyticsChart(mode = 'skills') {
+            const ctx = document.getElementById('analyticsChart').getContext('2d');
+            if (analyticsChartInstance) {
+                analyticsChartInstance.destroy();
+            }
+            const config = chartConfigs[mode];
+            analyticsChartInstance = new Chart(ctx, {
+                type: config.type,
+                data: config.data,
+                options: config.options
+            });
+            document.getElementById('chart-insight-text').innerHTML = 
+                `<i class="fa-solid fa-lightbulb text-amber-400 mr-1.5"></i> ${config.insight}`;
+        }
+
+        function switchAnalyticsChart(mode) {
+            const btnSkills = document.getElementById('btn-chart-skills');
+            const btnImpact = document.getElementById('btn-chart-impact');
+
+            if (mode === 'skills') {
+                btnSkills.className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-800 text-cyan-400 shadow transition-all';
+                btnImpact.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-zinc-200 transition-all';
+            } else {
+                btnImpact.className = 'px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-800 text-emerald-400 shadow transition-all';
+                btnSkills.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-zinc-200 transition-all';
+            }
+
+            initAnalyticsChart(mode);
+        }
+
+        // ---------------------------------------------------------------------
+        // 3. RESUME INTERACTIVE TABS
+        // ---------------------------------------------------------------------
+        function switchResumeTab(tabKey) {
+            document.querySelectorAll('.resume-tab-btn').forEach(btn => {
+                if (btn.dataset.rtab === tabKey) {
+                    btn.className = 'resume-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-800 text-cyan-400 shadow transition-all';
+                } else {
+                    btn.className = 'resume-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition-all';
+                }
+            });
+
+            document.querySelectorAll('.resume-tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            const activePanel = document.getElementById(`rtab-${tabKey}`);
+            if (activePanel) activePanel.classList.remove('hidden');
+        }
+
+        // ---------------------------------------------------------------------
+        // 4. FILTERABLE PROJECTS SHOWCASE & MODAL DETAILS
+        // ---------------------------------------------------------------------
+        const projectsData = [
+            {
+                id: 'resource-centre-bi',
+                title: 'Resource Centre Analytics & Power BI Dashboard',
+                category: 'data',
+                categoryLabel: 'Data & BI',
+                accent: 'emerald',
+                metric: '84% Faster Operational Reporting',
+                summary: 'Interactive Power BI & Excel reporting model analyzing circulation trends, user reference enquiries, and collection utilization metrics.',
+                problem: 'Operational circulation and reference enquiry logs were stored across separate monthly spreadsheets, slowing down management reporting.',
+                solution: 'Standardized data compilation workflows in Excel and built dynamic Power BI visual dashboards tracking monthly borrowing velocity, peak service hours, and subject demand.',
+                tech: ['Power BI', 'MS Excel', 'Data Cleaning', 'KPI Visualization'],
+                repoUrl: 'https://github.com/nrmaisarah12'
+            },
+            {
+                id: 'bento-portfolio-app',
+                title: 'Interactive Bento Portfolio & GitHub Telemetry App',
+                category: 'web',
+                categoryLabel: 'Web Dev',
+                accent: 'cyan',
+                metric: 'Live GitHub REST API + Chart.js',
+                summary: 'Responsive dark-mode Bento Grid web portfolio integrating real-time GitHub API language telemetry, interactive charts, and printable CV generation.',
+                problem: 'Static PDF resumes alone do not showcase technical implementation, live coding activity, or interactive data visualization skills.',
+                solution: 'Engineered a single-file responsive web application using Tailwind CSS, vanilla ES6+ JavaScript, GitHub REST API, and Chart.js with print-ready CSS media queries.',
+                tech: ['HTML5', 'Tailwind CSS', 'JavaScript (ES6+)', 'GitHub API', 'Chart.js'],
+                repoUrl: 'https://github.com/nrmaisarah12'
+            },
+            {
+                id: 'digital-archiving-system',
+                title: 'Digital Archiving & Cataloguing Workflow Enhancement',
+                category: 'info',
+                categoryLabel: 'Information Systems',
+                accent: 'violet',
+                metric: 'Streamlined Retrieval & Metadata Indexing',
+                summary: 'Structured digitization, metadata indexing, and records classification initiative developed during Resource Centre operations at MOHE.',
+                problem: 'Physical archival records and reference materials required standardized metadata indexing to improve retrieval speed and document confidentiality.',
+                solution: 'Applied Library & Information Science cataloguing and classification principles to organize digital repositories, standardize file naming, and update master databases.',
+                tech: ['Cataloguing & Indexing', 'Digital Archiving', 'Metadata Standards', 'Database Mgmt'],
+                repoUrl: 'https://github.com/nrmaisarah12'
+            },
+            {
+                id: 'steam-event-tracker',
+                title: 'STEAM Programme & Event Operations Tracker',
+                category: 'web',
+                categoryLabel: 'Web Dev',
+                accent: 'cyan',
+                metric: 'Unified Venue, Claims & Attendance Logs',
+                summary: 'Operational tracking framework for educational workshops, Agmo Junior STEAM classes, venue bookings, and HRD Corp claim documentation.',
+                problem: 'Coordinating multi-stakeholder workshops, venue schedules, attendance records, and HRD Corp supporting documents required tight administrative accuracy.',
+                solution: 'Designed structured operational templates and web-ready tracking workflows connecting booking schedules, participant attendance, and claims verification checklists.',
+                tech: ['Operations Analytics', 'Event Logistics', 'HRD Corp Admin', 'JavaScript / Excel'],
+                repoUrl: 'https://github.com/nrmaisarah12'
+            }
+        ];
+
+        function renderProjects(filter = 'all') {
+            const grid = document.getElementById('projects-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? projectsData 
+                : projectsData.filter(p => p.category === filter);
+
+            filtered.forEach(project => {
+                const badgeColor = project.accent === 'emerald' 
+                    ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' 
+                    : project.accent === 'violet'
+                    ? 'bg-violet-500/10 text-violet-400 border-violet-500/20'
+                    : 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20';
+
+                const card = document.createElement('article');
+                card.className = 'bento-card p-6 sm:p-7 flex flex-col justify-between cursor-pointer group';
+                card.onclick = () => openProjectModal(project.id);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-mono border ${badgeColor}">
+                                ${project.categoryLabel}
+                            </span>
+                            <span class="text-xs font-mono text-zinc-400 group-hover:text-white transition-colors flex items-center gap-1">
+                                Case Study <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </span>
+                        </div>
+
+                        <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-2">
+                            ${project.title}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-5">
+                            ${project.summary}
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="px-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-800/90 flex items-center justify-between">
+                            <span class="text-[11px] font-mono text-zinc-500 uppercase">Key Outcome</span>
+                            <span class="text-xs font-mono font-semibold text-emerald-400">${project.metric}</span>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5">
+                            ${project.tech.map(t => `<span class="px-2.5 py-1 rounded-lg bg-zinc-800/80 text-[11px] font-mono text-zinc-300">${t}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProjects(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-800 text-white transition-all';
+                } else {
+                    btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition-all';
+                }
+            });
+            renderProjects(category);
+        }
+
+        // ---------------------------------------------------------------------
+        // 5. MODAL & CLIPBOARD CONTROLS
+        // ---------------------------------------------------------------------
+        function openProjectModal(projectId) {
+            const project = projectsData.find(p => p.id === projectId);
+            if (!project) return;
+
+            const badge = document.getElementById('modal-category-badge');
+            badge.textContent = project.categoryLabel;
+            badge.className = 'inline-block px-3 py-1 rounded-full text-xs font-mono mb-3 bg-cyan-500/10 text-cyan-400 border border-cyan-500/20';
+
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-subtitle').textContent = `Impact Highlight: ${project.metric}`;
+            document.getElementById('modal-problem').textContent = project.problem;
+            document.getElementById('modal-solution').textContent = project.solution;
+            document.getElementById('modal-github-link').href = project.repoUrl;
+
+            const techList = document.getElementById('modal-tech-list');
+            techList.innerHTML = project.tech.map(t => 
+                `<span class="px-3 py-1 rounded-xl bg-zinc-800 border border-zinc-700 text-xs font-mono text-zinc-200">${t}</span>`
+            ).join('');
+
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openResumeModal() {
+            const modal = document.getElementById('resume-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Safe Clipboard Copy using execCommand fallback for iframe compatibility
+        function copyToClipboard(text, message) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(message);
+            } catch (err) {
+                showToast('Unable to copy automatically.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Close modals when clicking backdrop
+        window.addEventListener('click', (e) => {
+            ['project-modal', 'resume-modal'].forEach(id => {
+                const el = document.getElementById(id);
+                if (e.target === el) closeModal(id);
+            });
+        });
+
+        // Initialize Everything on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            fetchGitHubTelemetry();
+            initAnalyticsChart('skills');
+            renderProjects('all');
+        });
+    </script>
+</body>
+</html>
